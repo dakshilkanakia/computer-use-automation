@@ -1,0 +1,26 @@
+{"ts":"2026-08-13T05:29:54.692Z","event":"replay_start","capability":"open-sub-account","version":1,"params":{"memberId":"1002","productType":"CHECKING","nickname":"RENT ESCROW","initialDeposit":"50"}}
+{"ts":"2026-08-13T05:29:54.692Z","event":"step_start","stepId":"s0","action":"navigate","note":"Enter the application at its configured entry URL"}
+{"ts":"2026-08-13T05:29:54.712Z","event":"step_start","stepId":"s1","action":"fill","note":"Enter the member number into the lookup field"}
+{"ts":"2026-08-13T05:29:54.724Z","event":"locator_resolved","stepId":"s1","strategyIndex":0,"strategy":"css","degraded":false}
+{"ts":"2026-08-13T05:29:54.727Z","event":"step_start","stepId":"s2","action":"click","note":"Submit the member lookup"}
+{"ts":"2026-08-13T05:29:54.771Z","event":"locator_resolved","stepId":"s2","strategyIndex":0,"strategy":"role","degraded":false}
+{"ts":"2026-08-13T05:29:54.780Z","event":"step_start","stepId":"s3","action":"click","note":"Open the new sub-account form"}
+{"ts":"2026-08-13T05:29:54.822Z","event":"locator_resolved","stepId":"s3","strategyIndex":0,"strategy":"role","degraded":false}
+{"ts":"2026-08-13T05:29:54.831Z","event":"step_start","stepId":"s4","action":"select","note":"Choose the product type"}
+{"ts":"2026-08-13T05:29:54.834Z","event":"locator_resolved","stepId":"s4","strategyIndex":1,"strategy":"css","degraded":true}
+{"ts":"2026-08-13T05:29:54.836Z","event":"step_start","stepId":"s5","action":"fill","note":"Enter the account nickname"}
+{"ts":"2026-08-13T05:29:54.838Z","event":"locator_resolved","stepId":"s5","strategyIndex":0,"strategy":"css","degraded":false}
+{"ts":"2026-08-13T05:29:54.840Z","event":"step_start","stepId":"s6","action":"fill","note":"Enter the initial deposit"}
+{"ts":"2026-08-13T05:29:54.844Z","event":"locator_resolved","stepId":"s6","strategyIndex":0,"strategy":"css","degraded":false}
+{"ts":"2026-08-13T05:29:54.845Z","event":"step_start","stepId":"s7","action":"click","note":"Continue to the review screen"}
+{"ts":"2026-08-13T05:29:54.887Z","event":"locator_resolved","stepId":"s7","strategyIndex":0,"strategy":"role","degraded":false}
+{"ts":"2026-08-13T05:29:54.895Z","event":"step_start","stepId":"s8","action":"click","note":"Details match the parameters; confirm and open the account"}
+{"ts":"2026-08-13T05:29:54.896Z","event":"risky_step","stepId":"s8","policy":"confirm"}
+{"ts":"2026-08-13T05:29:54.909Z","event":"screenshot","label":"escalation","file":"/Users/dakshilkanakia/Downloads/computer-use-automation/evidence/replay-2026-08-13T05-29-54/00-escalation.png"}
+{"ts":"2026-08-13T05:29:54.909Z","event":"escalation_raised","runId":"replay-2026-08-13T05-29-54","capabilityOrGoal":"open-sub-account v1","stepId":"s8","reason":"Risky/irreversible step requires operator confirmation: button \"Confirm and Open\"","url":"http://localhost:4173/member/1002/subaccount/review","screenshotFile":"/Users/dakshilkanakia/Downloads/computer-use-automation/evidence/replay-2026-08-13T05-29-54/00-escalation.png","raisedAt":"2026-08-13T05:29:54.909Z"}
+{"ts":"2026-08-13T05:29:54.912Z","event":"escalation_resolved","outcome":"resumed","humanActions":[]}
+{"ts":"2026-08-13T05:29:54.953Z","event":"locator_resolved","stepId":"s8","strategyIndex":0,"strategy":"role","degraded":false}
+{"ts":"2026-08-13T05:29:54.962Z","event":"step_start","stepId":"s9","action":"extract","note":"Synthesized from goal_complete output \"new_account_number\" (value located on final page)"}
+{"ts":"2026-08-13T05:29:54.964Z","event":"output_extracted","stepId":"s9","output":"new_account_number","value":"1002-C21"}
+{"ts":"2026-08-13T05:29:54.992Z","event":"screenshot","label":"success","file":"/Users/dakshilkanakia/Downloads/computer-use-automation/evidence/replay-2026-08-13T05-29-54/01-success.png"}
+{"ts":"2026-08-13T05:29:54.992Z","event":"replay_success","outputs":{"new_account_number":"1002-C21"}}

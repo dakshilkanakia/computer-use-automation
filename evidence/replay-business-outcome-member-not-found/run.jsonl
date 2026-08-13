@@ -1,0 +1,9 @@
+{"ts":"2026-08-13T05:29:55.513Z","event":"replay_start","capability":"open-sub-account","version":1,"params":{"memberId":"9999","productType":"SAVINGS","nickname":"X","initialDeposit":"50"}}
+{"ts":"2026-08-13T05:29:55.513Z","event":"step_start","stepId":"s0","action":"navigate","note":"Enter the application at its configured entry URL"}
+{"ts":"2026-08-13T05:29:55.532Z","event":"step_start","stepId":"s1","action":"fill","note":"Enter the member number into the lookup field"}
+{"ts":"2026-08-13T05:29:55.545Z","event":"locator_resolved","stepId":"s1","strategyIndex":0,"strategy":"css","degraded":false}
+{"ts":"2026-08-13T05:29:55.547Z","event":"step_start","stepId":"s2","action":"click","note":"Submit the member lookup"}
+{"ts":"2026-08-13T05:29:55.604Z","event":"locator_resolved","stepId":"s2","strategyIndex":0,"strategy":"role","degraded":false}
+{"ts":"2026-08-13T05:29:55.611Z","event":"outcome_detected","code":"MEMBER_NOT_FOUND","classification":"business","stepId":"s2"}
+{"ts":"2026-08-13T05:29:55.625Z","event":"screenshot","label":"outcome-MEMBER_NOT_FOUND","file":"/Users/dakshilkanakia/Downloads/computer-use-automation/evidence/replay-2026-08-13T05-29-55/00-outcome-MEMBER_NOT_FOUND.png"}
+{"ts":"2026-08-13T05:29:55.625Z","event":"replay_business_outcome","code":"MEMBER_NOT_FOUND"}

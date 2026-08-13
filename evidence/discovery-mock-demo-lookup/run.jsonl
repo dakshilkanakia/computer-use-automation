@@ -1,0 +1,12 @@
+{"ts":"2026-08-13T05:29:53.989Z","event":"discovery_start","goal":"Look up a member by number and read their current savings balance","capabilityId":"lookup-savings-balance","model":"mock-scripted-v1"}
+{"ts":"2026-08-13T05:29:54.025Z","event":"screenshot","label":"entry","file":"/Users/dakshilkanakia/Downloads/computer-use-automation/evidence/discovery-2026-08-13T05-29-53/00-entry.png"}
+{"ts":"2026-08-13T05:29:54.035Z","event":"observation","step":0,"url":"http://localhost:4173/","title":"Home - Meridian CU Teller Console","elementCount":2}
+{"ts":"2026-08-13T05:29:54.036Z","event":"decision","step":0,"type":"fill","ref":"e0","value":"1001","reasoning":"Enter the member number into the lookup field"}
+{"ts":"2026-08-13T05:29:54.075Z","event":"screenshot","label":"step0-fill","file":"/Users/dakshilkanakia/Downloads/computer-use-automation/evidence/discovery-2026-08-13T05-29-53/01-step0-fill.png"}
+{"ts":"2026-08-13T05:29:54.076Z","event":"observation","step":1,"url":"http://localhost:4173/","title":"Home - Meridian CU Teller Console","elementCount":2}
+{"ts":"2026-08-13T05:29:54.076Z","event":"decision","step":1,"type":"click","ref":"e1","reasoning":"Submit the member lookup"}
+{"ts":"2026-08-13T05:29:54.146Z","event":"screenshot","label":"step1-click","file":"/Users/dakshilkanakia/Downloads/computer-use-automation/evidence/discovery-2026-08-13T05-29-53/02-step1-click.png"}
+{"ts":"2026-08-13T05:29:54.154Z","event":"observation","step":2,"url":"http://localhost:4173/member/1001","title":"Member 1001 - Meridian CU Teller Console","elementCount":4}
+{"ts":"2026-08-13T05:29:54.155Z","event":"decision","step":2,"type":"done","summary":"Member profile shows the accounts table with the savings balance","outputs":{"savings_balance":"4821.55"},"successEvidenceText":"ACCOUNTS","reasoning":"Balance visible on profile"}
+{"ts":"2026-08-13T05:29:54.179Z","event":"screenshot","label":"final","file":"/Users/dakshilkanakia/Downloads/computer-use-automation/evidence/discovery-2026-08-13T05-29-53/03-final.png"}
+{"ts":"2026-08-13T05:29:54.181Z","event":"discovery_complete","artifactFile":"/Users/dakshilkanakia/Downloads/computer-use-automation/artifacts/lookup-savings-balance.v1.json","outputs":{"savings_balance":"4821.55"},"summary":"Member profile shows the accounts table with the savings balance"}

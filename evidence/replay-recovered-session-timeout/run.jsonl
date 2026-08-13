@@ -1,0 +1,31 @@
+{"ts":"2026-08-13T05:29:56.208Z","event":"replay_start","capability":"open-sub-account","version":1,"params":{"memberId":"1001","productType":"SAVINGS","nickname":"HOLIDAY","initialDeposit":"60"}}
+{"ts":"2026-08-13T05:29:56.208Z","event":"step_start","stepId":"s0","action":"navigate","note":"Enter the application at its configured entry URL"}
+{"ts":"2026-08-13T05:29:56.227Z","event":"outcome_detected","code":"SESSION_EXPIRED","classification":"recoverable","stepId":"s0"}
+{"ts":"2026-08-13T05:29:56.241Z","event":"screenshot","label":"outcome-SESSION_EXPIRED","file":"/Users/dakshilkanakia/Downloads/computer-use-automation/evidence/replay-2026-08-13T05-29-56/00-outcome-SESSION_EXPIRED.png"}
+{"ts":"2026-08-13T05:29:56.242Z","event":"recovery_applied","code":"SESSION_EXPIRED","recovery":"restart","remaining":0}
+{"ts":"2026-08-13T05:29:56.242Z","event":"flow_restart"}
+{"ts":"2026-08-13T05:29:56.242Z","event":"step_start","stepId":"s0","action":"navigate","note":"Enter the application at its configured entry URL"}
+{"ts":"2026-08-13T05:29:56.255Z","event":"step_start","stepId":"s1","action":"fill","note":"Enter the member number into the lookup field"}
+{"ts":"2026-08-13T05:29:56.267Z","event":"locator_resolved","stepId":"s1","strategyIndex":0,"strategy":"css","degraded":false}
+{"ts":"2026-08-13T05:29:56.270Z","event":"step_start","stepId":"s2","action":"click","note":"Submit the member lookup"}
+{"ts":"2026-08-13T05:29:56.321Z","event":"locator_resolved","stepId":"s2","strategyIndex":0,"strategy":"role","degraded":false}
+{"ts":"2026-08-13T05:29:56.331Z","event":"step_start","stepId":"s3","action":"click","note":"Open the new sub-account form"}
+{"ts":"2026-08-13T05:29:56.372Z","event":"locator_resolved","stepId":"s3","strategyIndex":0,"strategy":"role","degraded":false}
+{"ts":"2026-08-13T05:29:56.381Z","event":"step_start","stepId":"s4","action":"select","note":"Choose the product type"}
+{"ts":"2026-08-13T05:29:56.385Z","event":"locator_resolved","stepId":"s4","strategyIndex":1,"strategy":"css","degraded":true}
+{"ts":"2026-08-13T05:29:56.387Z","event":"step_start","stepId":"s5","action":"fill","note":"Enter the account nickname"}
+{"ts":"2026-08-13T05:29:56.391Z","event":"locator_resolved","stepId":"s5","strategyIndex":0,"strategy":"css","degraded":false}
+{"ts":"2026-08-13T05:29:56.392Z","event":"step_start","stepId":"s6","action":"fill","note":"Enter the initial deposit"}
+{"ts":"2026-08-13T05:29:56.394Z","event":"locator_resolved","stepId":"s6","strategyIndex":0,"strategy":"css","degraded":false}
+{"ts":"2026-08-13T05:29:56.395Z","event":"step_start","stepId":"s7","action":"click","note":"Continue to the review screen"}
+{"ts":"2026-08-13T05:29:56.437Z","event":"locator_resolved","stepId":"s7","strategyIndex":0,"strategy":"role","degraded":false}
+{"ts":"2026-08-13T05:29:56.447Z","event":"step_start","stepId":"s8","action":"click","note":"Details match the parameters; confirm and open the account"}
+{"ts":"2026-08-13T05:29:56.447Z","event":"risky_step","stepId":"s8","policy":"confirm"}
+{"ts":"2026-08-13T05:29:56.459Z","event":"screenshot","label":"escalation","file":"/Users/dakshilkanakia/Downloads/computer-use-automation/evidence/replay-2026-08-13T05-29-56/01-escalation.png"}
+{"ts":"2026-08-13T05:29:56.459Z","event":"escalation_raised","runId":"replay-2026-08-13T05-29-56","capabilityOrGoal":"open-sub-account v1","stepId":"s8","reason":"Risky/irreversible step requires operator confirmation: button \"Confirm and Open\"","url":"http://localhost:4173/member/1001/subaccount/review","screenshotFile":"/Users/dakshilkanakia/Downloads/computer-use-automation/evidence/replay-2026-08-13T05-29-56/01-escalation.png","raisedAt":"2026-08-13T05:29:56.459Z"}
+{"ts":"2026-08-13T05:29:56.462Z","event":"escalation_resolved","outcome":"resumed","humanActions":[]}
+{"ts":"2026-08-13T05:29:56.503Z","event":"locator_resolved","stepId":"s8","strategyIndex":0,"strategy":"role","degraded":false}
+{"ts":"2026-08-13T05:29:56.512Z","event":"step_start","stepId":"s9","action":"extract","note":"Synthesized from goal_complete output \"new_account_number\" (value located on final page)"}
+{"ts":"2026-08-13T05:29:56.515Z","event":"output_extracted","stepId":"s9","output":"new_account_number","value":"1001-S22"}
+{"ts":"2026-08-13T05:29:56.542Z","event":"screenshot","label":"success","file":"/Users/dakshilkanakia/Downloads/computer-use-automation/evidence/replay-2026-08-13T05-29-56/02-success.png"}
+{"ts":"2026-08-13T05:29:56.542Z","event":"replay_success","outputs":{"new_account_number":"1001-S22"}}

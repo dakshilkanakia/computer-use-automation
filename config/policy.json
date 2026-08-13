@@ -1,0 +1,11 @@
+{
+  "allowedOrigins": ["http://localhost:4173"],
+  "allowedActions": ["navigate", "click", "fill", "select", "press", "extract"],
+  "maxSteps": 30,
+  "actionTimeoutMs": 10000,
+  "stepSettleTimeoutMs": 8000,
+  "riskyDefaults": {
+    "discovery": "confirm",
+    "replay": "confirm"
+  }
+}

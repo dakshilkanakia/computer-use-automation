@@ -1,0 +1,49 @@
+{
+  "appId": "meridian-teller-console",
+  "entryUrl": "http://localhost:4173/",
+  "allowedOrigins": ["http://localhost:4173"],
+  "riskyTextPatterns": ["confirm", "open account", "close account", "delete", "transfer", "wire"],
+  "outcomes": [
+    {
+      "code": "MEMBER_NOT_FOUND",
+      "classification": "business",
+      "when": { "anyOf": [{ "kind": "textVisible", "text": "NO MATCHING MEMBER RECORD" }], "description": "Lookup returned no member" },
+      "message": "No member exists for the given member number. This is a legitimate business result, not a system failure."
+    },
+    {
+      "code": "VALIDATION_ERROR",
+      "classification": "business",
+      "when": { "anyOf": [{ "kind": "textVisible", "text": "VALIDATION ERROR" }], "description": "The app rejected the submitted values" },
+      "message": "The application rejected one or more input values. Correct the inputs and re-invoke."
+    },
+    {
+      "code": "SESSION_EXPIRED",
+      "classification": "recoverable",
+      "when": { "anyOf": [{ "kind": "textVisible", "text": "YOUR SESSION HAS EXPIRED" }], "description": "Session/timeout expiry page" },
+      "message": "Session expired mid-flow; replay restarts the flow once from the entry URL.",
+      "recovery": { "type": "restart", "maxAttempts": 1 }
+    },
+    {
+      "code": "MAINTENANCE_INTERSTITIAL",
+      "classification": "recoverable",
+      "when": { "anyOf": [{ "kind": "textVisible", "text": "IMPORTANT NOTICE" }], "description": "Known maintenance notice overlay" },
+      "message": "Known interstitial dialog; replay dismisses it and continues.",
+      "recovery": {
+        "type": "dismiss",
+        "maxAttempts": 2,
+        "target": {
+          "description": "Dismiss button on the maintenance notice",
+          "candidates": [
+            { "strategy": "role", "value": "button", "name": "Dismiss", "rationale": "Dialog button by accessible name" }
+          ]
+        }
+      }
+    },
+    {
+      "code": "SERVER_ERROR",
+      "classification": "fatal",
+      "when": { "anyOf": [{ "kind": "textVisible", "text": "SYSTEM ERROR" }], "description": "Application 500 page" },
+      "message": "The application reported an internal error. The run stops; state may be indeterminate — do not blindly retry a mutating flow."
+    }
+  ]
+}

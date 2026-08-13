@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "1.0",
+  "id": "lookup-savings-balance",
+  "version": 1,
+  "name": "lookup savings balance",
+  "description": "Member profile shows the accounts table with the savings balance",
+  "app": {
+    "appId": "meridian-teller-console",
+    "entryUrl": "http://localhost:4173/",
+    "allowedOrigins": [
+      "http://localhost:4173"
+    ]
+  },
+  "inputs": [
+    {
+      "name": "memberId",
+      "type": "string",
+      "required": true,
+      "description": "Input parameter observed during discovery (example: 1001)",
+      "sensitive": false,
+      "example": "1001"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "savings_balance",
+      "type": "string",
+      "description": "Extracted at step s3"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s0",
+      "action": "navigate",
+      "value": "http://localhost:4173/",
+      "checkpoint": {
+        "anyOf": [
+          {
+            "kind": "urlMatches",
+            "pattern": "^http://localhost:4173/(\\?.*)?$"
+          }
+        ],
+        "description": "URL reached after this step at discovery: http://localhost:4173/"
+      },
+      "risky": false,
+      "note": "Enter the application at its configured entry URL"
+    },
+    {
+      "id": "s1",
+      "action": "fill",
+      "value": "{{memberId}}",
+      "target": {
+        "description": "textbox \"Member Number\"",
+        "candidates": [
+          {
+            "strategy": "css",
+            "value": "input[name=\"q\"]",
+            "rationale": "name attribute; field labeled \"Member Number\" in adjacent table cell (no <label> element on this legacy page)"
+          },
+          {
+            "strategy": "css",
+            "value": "body form > table > tbody > tr > td:nth-of-type(2) > input",
+            "rationale": "Structural path — fragile last resort, breaks on layout changes"
+          }
+        ]
+      },
+      "risky": false,
+      "note": "Enter the member number into the lookup field"
+    },
+    {
+      "id": "s2",
+      "action": "click",
+      "target": {
+        "description": "button \"Search\"",
+        "candidates": [
+          {
+            "strategy": "role",
+            "value": "button",
+            "name": "Search",
+            "rationale": "Accessible role + name; survives markup and layout churn"
+          },
+          {
+            "strategy": "text",
+            "value": "Search",
+            "rationale": "Visible text; survives structural changes, breaks on copy changes"
+          },
+          {
+            "strategy": "css",
+            "value": "body form > table > tbody > tr > td:nth-of-type(3) > button",
+            "rationale": "Structural path — fragile last resort, breaks on layout changes"
+          }
+        ]
+      },
+      "checkpoint": {
+        "anyOf": [
+          {
+            "kind": "urlMatches",
+            "pattern": "^http://localhost:4173/member/{{memberId}}(\\?.*)?$"
+          }
+        ],
+        "description": "URL reached after this step at discovery: http://localhost:4173/member/{{memberId}}"
+      },
+      "risky": false,
+      "note": "Submit the member lookup"
+    },
+    {
+      "id": "s3",
+      "action": "extract",
+      "target": {
+        "description": "Value cell labeled \"PRIMARY SAVINGS\"",
+        "candidates": [
+          {
+            "strategy": "css",
+            "value": "td:text-is(\"PRIMARY SAVINGS\") + td",
+            "rationale": "Cell adjacent to the row label \"PRIMARY SAVINGS\" — survives layout changes while the label copy holds"
+          },
+          {
+            "strategy": "css",
+            "value": "body tr > td > table:nth-of-type(3) > tbody > tr:nth-of-type(2) > td:nth-of-type(4)",
+            "rationale": "Structural path — fragile last resort"
+          }
+        ]
+      },
+      "output": "savings_balance",
+      "parse": "([\\d][\\d,.]*)",
+      "risky": false,
+      "note": "Synthesized from goal_complete output \"savings_balance\" (value located on final page)"
+    }
+  ],
+  "outcomes": [
+    {
+      "code": "MEMBER_NOT_FOUND",
+      "classification": "business",
+      "when": {
+        "anyOf": [
+          {
+            "kind": "textVisible",
+            "text": "NO MATCHING MEMBER RECORD"
+          }
+        ],
+        "description": "Lookup returned no member"
+      },
+      "message": "No member exists for the given member number. This is a legitimate business result, not a system failure."
+    },
+    {
+      "code": "VALIDATION_ERROR",
+      "classification": "business",
+      "when": {
+        "anyOf": [
+          {
+            "kind": "textVisible",
+            "text": "VALIDATION ERROR"
+          }
+        ],
+        "description": "The app rejected the submitted values"
+      },
+      "message": "The application rejected one or more input values. Correct the inputs and re-invoke."
+    },
+    {
+      "code": "SESSION_EXPIRED",
+      "classification": "recoverable",
+      "when": {
+        "anyOf": [
+          {
+            "kind": "textVisible",
+            "text": "YOUR SESSION HAS EXPIRED"
+          }
+        ],
+        "description": "Session/timeout expiry page"
+      },
+      "message": "Session expired mid-flow; replay restarts the flow once from the entry URL.",
+      "recovery": {
+        "type": "restart",
+        "maxAttempts": 1
+      }
+    },
+    {
+      "code": "MAINTENANCE_INTERSTITIAL",
+      "classification": "recoverable",
+      "when": {
+        "anyOf": [
+          {
+            "kind": "textVisible",
+            "text": "IMPORTANT NOTICE"
+          }
+        ],
+        "description": "Known maintenance notice overlay"
+      },
+      "message": "Known interstitial dialog; replay dismisses it and continues.",
+      "recovery": {
+        "type": "dismiss",
+        "target": {
+          "description": "Dismiss button on the maintenance notice",
+          "candidates": [
+            {
+              "strategy": "role",
+              "value": "button",
+              "name": "Dismiss",
+              "rationale": "Dialog button by accessible name"
+            }
+          ]
+        },
+        "maxAttempts": 2
+      }
+    },
+    {
+      "code": "SERVER_ERROR",
+      "classification": "fatal",
+      "when": {
+        "anyOf": [
+          {
+            "kind": "textVisible",
+            "text": "SYSTEM ERROR"
+          }
+        ],
+        "description": "Application 500 page"
+      },
+      "message": "The application reported an internal error. The run stops; state may be indeterminate — do not blindly retry a mutating flow."
+    }
+  ],
+  "successCheckpoint": {
+    "anyOf": [
+      {
+        "kind": "textVisible",
+        "text": "ACCOUNTS"
+      }
+    ],
+    "description": "Success evidence reported at discovery: \"ACCOUNTS\""
+  },
+  "risk": {
+    "level": "read_only",
+    "riskyStepPolicy": "allow"
+  },
+  "provenance": {
+    "discoveredAt": "2026-08-13T05:29:54.180Z",
+    "model": "mock-scripted-v1",
+    "runId": "discovery-2026-08-13T05-29-53",
+    "evidenceDir": "/Users/dakshilkanakia/Downloads/computer-use-automation/evidence/discovery-2026-08-13T05-29-53",
+    "goal": "Look up a member by number and read their current savings balance"
+  }
+}
